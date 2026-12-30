@@ -530,9 +530,16 @@ function interceptArchiveDownload() {
 
 describe('Text Pad recovery and backups', () => {
   it.each(['switch back', 'undo close', 'edit', 'unmount'])('cancels delayed TXT import after %s', async (action) => {
+    if (action === 'switch back') {
+      // После восстановления нумерация вкладок может начинаться не с pad1.
+      await repository.commitWorkspace({ workspace: {
+        key: 'current', activeTabId: null, openTabIds: [], nextUntitledNumber: 4,
+        migrations: { legacyLocalStorageMigrationCompleted: true },
+      } })
+    }
     const rendered = renderTextPad()
     await waitForEditor()
-    const undoId = useTextPadStore.getState().activeTabId!
+    const originalTabId = useTextPadStore.getState().activeTabId!
     const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
     let finish!: (text: string) => void
     const text = new Promise<string>(resolve => { finish = resolve })
@@ -541,9 +548,12 @@ describe('Text Pad recovery and backups', () => {
     if (action === 'switch back') {
       act(() => MockResizeObserver.trigger(2000))
       fireEvent.click(screen.getByRole('button', { name: 'New tab' }))
-      fireEvent.click(screen.getByRole('button', { name: 'pad1' }))
+      expect(useTextPadStore.getState().activeTabId).not.toBe(originalTabId)
+      const title = useTextPadStore.getState().tabsById[originalTabId]!.title
+      fireEvent.click(screen.getByRole('button', { name: title }))
+      expect(useTextPadStore.getState().activeTabId).toBe(originalTabId)
     } else if (action === 'undo close') {
-      fireEvent.click(screen.getByTestId(`close-tab-${undoId}`))
+      fireEvent.click(screen.getByTestId(`close-tab-${originalTabId}`))
       fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
     } else if (action === 'unmount') {
       rendered.unmount()
