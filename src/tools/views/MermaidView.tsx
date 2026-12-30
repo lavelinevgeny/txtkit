@@ -89,9 +89,7 @@ export default function MermaidView() {
       const id = ++renderIdRef.current
 
       try {
-        // htmlLabels: false — обязательное условие работоспособного PNG-экспорта:
-        // <foreignObject> не растеризуется на canvas в WebKit и расходится в Chrome.
-        mermaid.initialize({ startOnLoad: false, theme: 'dark', htmlLabels: false })
+        mermaid.initialize({ startOnLoad: false, theme: 'dark' })
 
         const { svg: rendered } = await mermaid.render(`mermaid-${id}`, trimmed)
 
