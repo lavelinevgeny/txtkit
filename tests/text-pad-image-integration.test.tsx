@@ -8,8 +8,8 @@ import { useStore } from '../src/store/useStore'
 import * as repo from '../src/db/textPadRepository'
 import { TextPadView, resetTextPadBootstrapForTests } from '../src/tools/views/TextPadView'
 import { useTextPadStore } from '../src/tools/text-pad/useTextPadStore'
-import { resetWorkspaceQueueForTests } from '../src/tools/text-pad/useWorkspaceQueue'
-import { resetDocumentWriteQueueForTests } from '../src/tools/text-pad/useDocumentWriteQueue'
+import { resetWorkspaceQueueForTests, waitForWorkspaceWritesForTests } from '../src/tools/text-pad/useWorkspaceQueue'
+import { hasDocumentWritesForTests, resetDocumentWriteQueueForTests } from '../src/tools/text-pad/useDocumentWriteQueue'
 import { padImageBindings, padImageFiles } from '../src/tools/text-pad/padImageEditor'
 
 beforeEach(() => {
@@ -29,7 +29,9 @@ beforeEach(() => {
 
 afterEach(async () => {
   cleanup()
-  await new Promise(resolve => setTimeout(resolve, 15))
+  // Размонтирование ставит записи в очередь. Закрываем IndexedDB только после их завершения.
+  await waitForWorkspaceWritesForTests()
+  await waitFor(() => expect(hasDocumentWritesForTests()).toBe(false), { interval: 5 })
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   await repo.resetTextPadRepositoryForTests()

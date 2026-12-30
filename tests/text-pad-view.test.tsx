@@ -15,8 +15,8 @@ import {
   resetTextPadRepositoryForTests,
   updateDocument,
 } from '../src/db/textPadRepository'
-import { resetDocumentWriteQueueForTests } from '../src/tools/text-pad/useDocumentWriteQueue'
-import { resetWorkspaceQueueForTests } from '../src/tools/text-pad/useWorkspaceQueue'
+import { hasDocumentWritesForTests, resetDocumentWriteQueueForTests } from '../src/tools/text-pad/useDocumentWriteQueue'
+import { resetWorkspaceQueueForTests, waitForWorkspaceWritesForTests } from '../src/tools/text-pad/useWorkspaceQueue'
 import {
   resetTextPadBootstrapForTests,
   TextPadView,
@@ -89,7 +89,9 @@ afterEach(async () => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   cleanup()
-  await new Promise((resolve) => setTimeout(resolve, 0))
+  // Размонтирование ставит записи в очередь. Закрываем IndexedDB только после их завершения.
+  await waitForWorkspaceWritesForTests()
+  await waitFor(() => expect(hasDocumentWritesForTests()).toBe(false), { interval: 5 })
   await resetTextPadRepositoryForTests()
   for (const db of await indexedDB.databases()) {
     if (db.name) {
@@ -540,6 +542,8 @@ describe('Text Pad recovery and backups', () => {
     const rendered = renderTextPad()
     await waitForEditor()
     const originalTabId = useTextPadStore.getState().activeTabId!
+    expect(originalTabId).toBeTruthy()
+    const originalTitle = useTextPadStore.getState().tabsById[originalTabId]!.title
     const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
     let finish!: (text: string) => void
     const text = new Promise<string>(resolve => { finish = resolve })
@@ -549,8 +553,7 @@ describe('Text Pad recovery and backups', () => {
       act(() => MockResizeObserver.trigger(2000))
       fireEvent.click(screen.getByRole('button', { name: 'New tab' }))
       expect(useTextPadStore.getState().activeTabId).not.toBe(originalTabId)
-      const title = useTextPadStore.getState().tabsById[originalTabId]!.title
-      fireEvent.click(screen.getByRole('button', { name: title }))
+      fireEvent.click(screen.getByRole('button', { name: originalTitle }))
       expect(useTextPadStore.getState().activeTabId).toBe(originalTabId)
     } else if (action === 'undo close') {
       fireEvent.click(screen.getByTestId(`close-tab-${originalTabId}`))
