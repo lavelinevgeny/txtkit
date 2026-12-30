@@ -5,8 +5,18 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Версия типов должна соответствовать версии Node.js в .nvmrc.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
     groups:
+      security-fixes:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
       minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions
