@@ -1,0 +1,56 @@
+.md-article {
+  --ink: #242428;
+  --line: #d7d9de;
+  --fill: #f3f4f6;
+  --link: #175ea6;
+  color: var(--ink);
+  font: 16px/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  max-width: 75ch;
+  margin: auto;
+  padding: clamp(16px, 4vw, 48px);
+  box-sizing: border-box;
+}
+@media screen {
+  .md-article.dark-paper {
+    --ink: #e4e4e7;
+    --line: #414147;
+    --fill: #232327;
+    --link: #86bbff;
+  }
+}
+.md-article :is(h1,h2,h3,h4,h5,h6) {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  margin: 1.45em 0 .6em;
+  break-after: avoid;
+}
+.md-article h1 { font-size: 2em; }
+.md-article h2 { font-size: 1.5em; }
+.md-article h3 { font-size: 1.25em; }
+.md-article h4 { font-size: 1.1em; }
+.md-article :is(h1,h2) { border-bottom: 1px solid var(--line); padding-bottom: .28em; }
+.md-article :is(p,ol,ul,blockquote,table,pre,hr) { margin: 0 0 1em; }
+.md-article > :first-child { margin-top: 0; }
+.md-article a { color: var(--link); text-decoration: underline; }
+.md-article hr { border: 0; border-top: 1px solid var(--line); }
+.md-article blockquote { border-left: 4px solid #e8a030; padding-left: 1em; }
+.md-article ul { list-style: disc; }
+.md-article ol { list-style: decimal; }
+.md-article :is(ul,ol) { padding-left: 1.6em; }
+.md-article li :is(ul,ol) { margin-bottom: 0; }
+.md-article .task-list-item { list-style: none; margin-left: -1.3em; }
+.md-article input { accent-color: #b77916; }
+.md-article code { font: .9em/1.55 monospace; background: var(--fill); padding: .12em .3em; border-radius: 4px; }
+.md-article pre { background: var(--fill); padding: 1em; border-radius: 6px; overflow-x: auto; }
+.md-article pre code { padding: 0; }
+.md-article table { border-collapse: collapse; width: 100%; }
+.md-article :is(th,td) { border: 1px solid var(--line); padding: .35em .65em; }
+.md-article th { background: var(--fill); }
+.md-article tr { break-inside: avoid; }
+@media print {
+  .md-article { max-width: none; padding: 0; font-size: 11pt; }
+  .md-article pre { white-space: pre-wrap; overflow: visible; }
+  .md-article table { table-layout: fixed; }
+}

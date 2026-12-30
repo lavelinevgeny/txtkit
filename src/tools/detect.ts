@@ -1,3 +1,4 @@
+import { detectMarkdown } from './markdown'
 import type { DetectionResult } from '../types/tool'
 import { t } from '../i18n/translate'
 import { pluralRu } from '../i18n/plural'
@@ -10,6 +11,7 @@ const detectors: Array<{
   label: string | ((input: string) => string)
   detect: (input: string) => DetectionResult | null
 }> = [
+  { type: 'markdown', label: 'Markdown', detect: detectMarkdown },
   {
     type: 'base64',
     label: 'Base64',

@@ -2,11 +2,13 @@ import { Suspense, lazy, type ComponentType } from 'react'
 import { TextPadView } from '../tools/views/TextPadView'
 import { TextDiffView } from '../tools/views/TextDiffView'
 
+const MarkdownView = lazy(() => import('../tools/views/MarkdownView'))
 const MermaidView = lazy(() => import('../tools/views/MermaidView'))
 
 const VIEWS: Record<string, ComponentType> = {
   'text-pad': TextPadView,
   'text-diff': TextDiffView,
+  markdown: MarkdownView,
   mermaid: MermaidView,
 }
 

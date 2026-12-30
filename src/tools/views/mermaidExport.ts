@@ -1,3 +1,6 @@
+import { downloadBlob } from '../../utils/download'
+export { downloadBlob }
+
 const SVG_MIME = 'image/svg+xml'
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const PNG_MIME = 'image/png'
@@ -61,15 +64,6 @@ export function prepareSvgMarkup(svg: string, size: SvgSize): string {
     root.setAttribute('xmlns', SVG_NS)
   }
   return new XMLSerializer().serializeToString(root)
-}
-
-export function downloadBlob(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = filename
-  link.click()
-  URL.revokeObjectURL(url)
 }
 
 export function downloadSvgFile(svg: string, filename = 'diagram.svg'): void {

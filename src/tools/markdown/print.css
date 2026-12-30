@@ -1,0 +1,16 @@
+@media print {
+  body:has(.md-workspace) { background: white; margin: 0; }
+  body:has(.md-workspace) :is(#root, #root *):has(.md-article),
+  body:has(.md-workspace) .md-paper {
+    display: block !important;
+    overflow: visible;
+    height: auto;
+    max-height: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: white;
+  }
+  #root:has(.md-workspace) :has(.md-article) > :not(.md-article, :has(.md-article)) { display: none; }
+}

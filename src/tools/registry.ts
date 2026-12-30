@@ -1,3 +1,4 @@
+import { markdownTool } from './markdown'
 import type { ToolDescriptor, Category } from '../types/tool'
 import { caseTool } from './case'
 import { statsTool } from './stats'
@@ -11,7 +12,7 @@ import { textPadTool } from './text-pad'
 import { textDiffTool } from './text-diff'
 import { mermaidTool } from './mermaid'
 
-const tools: ToolDescriptor[] = [jsonTool, yamlTool, listConverterTool, caseTool, transformsTool, statsTool, encodeTool, blocksTool, textPadTool, mermaidTool, textDiffTool]
+const tools: ToolDescriptor[] = [jsonTool, yamlTool, listConverterTool, caseTool, transformsTool, statsTool, encodeTool, blocksTool, textPadTool, markdownTool, mermaidTool, textDiffTool]
 
 export function getAllTools(): ToolDescriptor[] {
   return tools
