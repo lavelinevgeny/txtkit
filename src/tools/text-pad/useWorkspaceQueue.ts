@@ -67,6 +67,10 @@ export async function resumeWorkspacePersistence(): Promise<void> {
   }
 }
 
+export function waitForWorkspaceWritesForTests(): Promise<void> {
+  return wsQueue
+}
+
 export function resetWorkspaceQueueForTests(): void {
   workspacePersistenceDisabled = false
   wsQueue = Promise.resolve()

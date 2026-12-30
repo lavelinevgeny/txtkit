@@ -36,6 +36,10 @@ async function processQueue(id: string): Promise<void> {
   docWriteQueues.delete(id)
 }
 
+export function hasDocumentWritesForTests(): boolean {
+  return docWriteQueues.size > 0
+}
+
 export function resetDocumentWriteQueueForTests(): void {
   docWriteQueues.clear()
 }
