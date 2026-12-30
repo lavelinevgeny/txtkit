@@ -43,13 +43,13 @@ describe('MermaidView toolbar', () => {
     expect(screen.getByTestId('mermaid-zoom-level')).toHaveTextContent('100%')
   })
 
-  it('renders mermaid with htmlLabels disabled so PNG export keeps node text', async () => {
+  it('initializes Mermaid with the dark theme and manual rendering', async () => {
     useStore.setState({ input: DIAGRAM })
     const { container } = renderMermaid()
 
     await waitFor(() => expect(container.querySelector('.mermaid-svg')).not.toBeNull())
     expect(initialize).toHaveBeenCalledWith(
-      expect.objectContaining({ htmlLabels: false }),
+      expect.objectContaining({ startOnLoad: false, theme: 'dark' }),
     )
   })
 
