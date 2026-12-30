@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import mermaid from 'mermaid'
 import { ToolHeader } from '../../components/ToolHeader'
 import { buttonIdle, buttonDanger, buttonDisabled } from '../../components/toolButtonStyles'
@@ -119,7 +119,7 @@ export default function MermaidView() {
   // исчезновение диаграммы, а не на каждый ре-рендер её разметки.
   const hasSvg = svg !== null
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const viewport = viewportRef.current
     // Колесо зумит только при отрендеренной диаграмме — иначе масштаб уезжал бы
     // с 100% на пустой панели, и она открывалась бы в неожиданном зуме.
