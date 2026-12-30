@@ -1,4 +1,4 @@
-import yaml from 'js-yaml'
+import { dumpYaml, loadYaml } from './yaml-codec'
 import type { ToolDescriptor } from '../types/tool'
 import { t } from '../i18n/translate'
 import { flattenJson, unflattenJson, analyzeStructure, lintJson } from './json-utils'
@@ -59,12 +59,12 @@ export const jsonTool: ToolDescriptor = {
       : t('jsonTools.errorPrefix') + t('jsonTools.error.invalidJSON')
 
     const jsonToYamlResult = isJson
-      ? yaml.dump(parsed.data, { indent: 2, lineWidth: -1 })
+      ? dumpYaml(parsed.data)
       : t('jsonTools.errorPrefix') + t('jsonTools.error.invalidJSON')
 
     const yamlToJsonResult = (() => {
       try {
-        return JSON.stringify(yaml.load(trimmed), null, 2)
+        return JSON.stringify(loadYaml(trimmed), null, 2)
       } catch {
         return t('jsonTools.errorPrefix') + t('jsonTools.error.invalidYAML')
       }

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { jsonTool } from '../src/tools/json'
 import { yamlTool } from '../src/tools/yaml'
 
 describe('yamlTool', () => {
@@ -88,4 +89,10 @@ describe('yamlTool', () => {
     expect(structure!.value).toContain('circular references')
     expect(results.some(r => r.label === 'YAML tree')).toBe(false)
   })
+})
+
+it.each([yamlTool, jsonTool])('preserves dates and merge keys in $id conversions', (tool) => {
+  const input = 'defaults: &base {enabled: true}\nitem:\n  <<: *base\n  date: 2026-01-02'
+  const result = tool.transform(input).find(r => r.label === 'YAML → JSON')
+  expect(JSON.parse(result!.value).item).toEqual({ enabled: true, date: '2026-01-02T00:00:00.000Z' })
 })

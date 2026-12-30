@@ -1,11 +1,11 @@
-import yaml from 'js-yaml'
+import { dumpYaml, loadYaml } from './yaml-codec'
 import type { ToolDescriptor } from '../types/tool'
 import { t } from '../i18n/translate'
 import { analyzeStructure } from './json-utils'
 
 function tryParseYaml(input: string): { ok: true; data: unknown } | { ok: false; error: string } {
   try {
-    return { ok: true, data: yaml.load(input) }
+    return { ok: true, data: loadYaml(input) }
   } catch (error) {
     return { ok: false, error: formatYamlError(error) }
   }
@@ -84,7 +84,7 @@ export const yamlTool: ToolDescriptor = {
     const hasCycles = parsed.ok && hasCircularReference(parsed.data)
 
     const prettyResult = parsed.ok
-      ? yaml.dump(parsed.data, { indent: 2, lineWidth: -1 })
+      ? dumpYaml(parsed.data)
       : invalidResult
 
     const yamlToJsonResult = parsed.ok
